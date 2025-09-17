@@ -144,7 +144,7 @@ impl<R: Seek + Read> RawRevLines<R> {
             for ch in self.buffer[..self.buffer_end].iter().rev() {
                 self.buffer_end -= 1;
                 // Found a new line character to break on
-                if *ch == LF_BYTE {
+                if *ch == LF_BYTE || *ch == CR_BYTE {
                     result.push(self.buffer[self.buffer_end + 1..buffer_length].to_vec());
                     self.was_last_byte_line_feed = true;
                     break 'outer;
